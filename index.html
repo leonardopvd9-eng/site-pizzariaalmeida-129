@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizzaria Almeida | As melhores pizzas de Ribeirão Preto</title>
+  <meta name="description" content="Sabor e tradição na Pizzaria Almeida. As melhores pizzas de Ribeirão Preto, entregues quentinhas na sua porta!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Playfair Display"', 'serif']
+          },
+          colors: {
+            brand: {
+              red: '#B91C1C',
+              dark: '#7F1D1D',
+              orange: '#F59E0B',
+              cream: '#FFF8EE',
+              green: '#15803D',
+              ink: '#1F1410'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .pulse-ring { animation: pulse-ring 2s infinite; }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .6); }
+      70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+  </style>
+</head>
+<body class="font-sans text-brand-ink bg-brand-cream antialiased">
+
+  <!-- Header -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-brand-ink/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#inicio" class="font-display text-xl font-bold text-white flex items-center gap-2">
+        <span class="text-2xl">🍕</span> Pizzaria Almeida
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+        <a href="#cardapio" class="hover:text-brand-orange transition">Cardápio</a>
+        <a href="#servicos" class="hover:text-brand-orange transition">Serviços</a>
+        <a href="#sobre" class="hover:text-brand-orange transition">Sobre</a>
+        <a href="#depoimentos" class="hover:text-brand-orange transition">Depoimentos</a>
+      </nav>
+      <a href="https://api.whatsapp.com/send?phone=5516988485546" target="_blank" rel="noopener"
+         class="hidden sm:inline-flex bg-brand-orange hover:bg-amber-400 text-brand-ink font-semibold text-sm px-5 py-2.5 rounded-full transition shadow-lg">
+        Pedir agora
+      </a>
+      <button id="menuBtn" class="md:hidden text-white p-2" aria-label="Abrir menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-brand-ink border-t border-white/10 px-5 py-4 space-y-3 text-white/90 text-sm font-medium">
+      <a href="#cardapio" class="block">Cardápio</a>
+      <a href="#servicos" class="block">Serviços</a>
+      <a href="#sobre" class="block">Sobre</a>
+      <a href="#depoimentos" class="block">Depoimentos</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-16">
+      <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80"
+           alt="Pizza artesanal saindo do forno" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20"></div>
+      <div class="relative max-w-6xl mx-auto px-5 py-20">
+        <span class="inline-block bg-brand-orange/20 text-brand-orange border border-brand-orange/40 text-xs font-semibold tracking-widest uppercase px-4 py-1.5 rounded-full mb-6">Ribeirão Preto • SP</span>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white leading-tight max-w-3xl">
+          Sabor e Tradição na <span class="text-brand-orange">Pizzaria Almeida</span>
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-white/85 max-w-xl">
+          As melhores pizzas de Ribeirão Preto, entregues quentinhas na sua porta!
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+          <a href="https://api.whatsapp.com/send?phone=5516988485546" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-dark text-white font-bold text-lg px-8 py-4 rounded-full shadow-2xl shadow-red-900/40 transition transform hover:-translate-y-1">
+            Faça seu pedido agora!
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cardápio -->
+    <section id="cardapio" class="py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="grid grid-cols-2 gap-4 order-2 lg:order-1">
+          <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=700&q=80" alt="Pizza de queijo e tomate" class="rounded-3xl shadow-xl w-full h-64 object-cover" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="Pizza com cobertura variada" class="rounded-3xl shadow-xl w-full h-64 object-cover mt-8" loading="lazy">
+        </div>
+        <div class="order-1 lg:order-2">
+          <span class="text-brand-red font-semibold uppercase tracking-widest text-sm">Cardápio</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-3 leading-tight">Veja nosso Cardápio Delicioso</h2>
+          <p class="mt-5 text-lg text-brand-ink/75 leading-relaxed">
+            Escolha entre uma variedade de pizzas preparadas com ingredientes frescos e de qualidade. Temos opções para todos os gostos!
+          </p>
+          <a href="https://pizzariaalmeida55.my.canva.site/" target="_blank" rel="noopener"
+             class="mt-8 inline-flex items-center gap-2 bg-brand-ink hover:bg-brand-red text-white font-semibold px-8 py-4 rounded-full shadow-lg transition transform hover:-translate-y-1">
+            Acesse o cardápio completo!
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5-5 5M6 12h12"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-brand-red font-semibold uppercase tracking-widest text-sm">Serviços</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-3">Entregamos o Melhor de Ribeirão Preto</h2>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-8">
+          <div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-brand-red text-white flex items-center justify-center text-2xl shadow-lg">🛵</div>
+            <h3 class="mt-6 text-xl font-bold">Entrega Rápida e Segura</h3>
+            <p class="mt-3 text-brand-ink/70 leading-relaxed">Sua pizza quentinha em minutos!</p>
+          </div>
+          <div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white flex items-center justify-center text-2xl shadow-lg">🍕</div>
+            <h3 class="mt-6 text-xl font-bold">Diversidade de Sabores</h3>
+            <p class="mt-3 text-brand-ink/70 leading-relaxed">Do clássico ao inusitado, temos uma pizza que é a sua cara!</p>
+          </div>
+          <div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-2xl bg-brand-green text-white flex items-center justify-center text-2xl shadow-lg">💬</div>
+            <h3 class="mt-6 text-xl font-bold">Atendimento Personalizado</h3>
+            <p class="mt-3 text-brand-ink/70 leading-relaxed">Nossa equipe está pronta para te atender e sugerir as melhores opções!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="py-20 lg:py-28">
+      <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <span class="text-brand-red font-semibold uppercase tracking-widest text-sm">Sobre</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-3">Nossa História</h2>
+          <p class="mt-6 text-lg text-brand-ink/75 leading-relaxed">
+            A Pizzaria Almeida nasceu do amor pela culinária e do desejo de oferecer a melhor experiência em pizza. Com anos de tradição e um compromisso inabalável com a qualidade, estamos aqui para levar o sabor até você, em cada fatia!
+          </p>
+        </div>
+        <div class="relative">
+          <div class="absolute -inset-3 bg-brand-orange/30 rounded-[2rem] rotate-2"></div>
+          <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=1000&q=80"
+               alt="Pizzaiolo preparando pizza artesanal" class="relative rounded-[2rem] shadow-2xl w-full h-96 object-cover" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="py-20 lg:py-28 bg-brand-dark text-white">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-brand-orange font-semibold uppercase tracking-widest text-sm">Diferenciais</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-3">Por Que Escolher a Pizzaria Almeida?</h2>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-8">
+          <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur">
+            <div class="text-4xl">🍅</div>
+            <h3 class="mt-5 text-xl font-bold text-brand-orange">Ingredientes Frescos</h3>
+            <p class="mt-3 text-white/75 leading-relaxed">Utilizamos apenas os melhores ingredientes para garantir sabor e qualidade.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur">
+            <div class="text-4xl">📜</div>
+            <h3 class="mt-5 text-xl font-bold text-brand-orange">Receitas Exclusivas</h3>
+            <p class="mt-3 text-white/75 leading-relaxed">Nossas pizzas são preparadas com receitas secretas que fazem sucesso entre nossos clientes!</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur">
+            <div class="text-4xl">❤️</div>
+            <h3 class="mt-5 text-xl font-bold text-brand-orange">Compromisso com a Satisfação</h3>
+            <p class="mt-3 text-white/75 leading-relaxed">Estamos sempre prontos para ouvir nosso cliente e melhorar nosso serviço.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center max-w-2xl mx-auto">
+          <span class="text-brand-red font-semibold uppercase tracking-widest text-sm">Depoimentos</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-3">O Que Nossos Clientes Dizem</h2>
+        </div>
+        <div class="mt-14 grid md:grid-cols-3 gap-8">
+          <figure class="bg-brand-cream rounded-3xl p-8 shadow-md">
+            <div class="text-brand-orange text-xl" aria-label="5 estrelas">★★★★★</div>
+            <blockquote class="mt-4 text-lg leading-relaxed text-brand-ink/80">"As melhores pizzas que já provei! Sempre quentinhas e saborosas!"</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center">J</span>
+              <span class="font-semibold">João S.</span>
+            </figcaption>
+          </figure>
+          <figure class="bg-brand-cream rounded-3xl p-8 shadow-md">
+            <div class="text-brand-orange text-xl" aria-label="5 estrelas">★★★★★</div>
+            <blockquote class="mt-4 text-lg leading-relaxed text-brand-ink/80">"Adoro a variedade de sabores. Não trocaria por nenhuma outra pizzaria!"</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-brand-green text-white font-bold flex items-center justify-center">A</span>
+              <span class="font-semibold">Ana T.</span>
+            </figcaption>
+          </figure>
+          <figure class="bg-brand-cream rounded-3xl p-8 shadow-md">
+            <div class="text-brand-orange text-xl" aria-label="5 estrelas">★★★★★</div>
+            <blockquote class="mt-4 text-lg leading-relaxed text-brand-ink/80">"Entregaram rapidinho! E a pizza estava deliciosa!"</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <span class="w-10 h-10 rounded-full bg-brand-orange text-white font-bold flex items-center justify-center">M</span>
+              <span class="font-semibold">Marcos P.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contato" class="relative py-24 lg:py-32">
+      <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1920&q=80"
+           alt="Pizza de calabresa fumegante" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+      <div class="absolute inset-0 bg-brand-dark/85"></div>
+      <div class="relative max-w-3xl mx-auto px-5 text-center text-white">
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-6xl font-bold">Pronto para Saborear?</h2>
+        <p class="mt-6 text-lg sm:text-xl text-white/85">Faça seu pedido agora e experimente o verdadeiro sabor da Pizzaria Almeida!</p>
+        <a href="https://api.whatsapp.com/send?phone=5516988485546" target="_blank" rel="noopener"
+           class="mt-10 inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold text-lg px-10 py-4 rounded-full shadow-2xl transition transform hover:-translate-y-1">
+          <svg class="w-6 h-6" viewBox="0 0 32 32" fill="currentColor"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16.003 3zm0 23.6c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.98 1.02 1.06-3.88-.26-.4A10.57 10.57 0 0 1 5.4 16c0-5.85 4.76-10.6 10.6-10.6S26.6 10.15 26.6 16 21.85 26.6 16 26.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
+          Pedir pelo WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-ink text-white/80">
+    <div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-3 gap-10">
+      <div>
+        <a href="#inicio" class="font-display text-2xl font-bold text-white flex items-center gap-2"><span>🍕</span> Pizzaria Almeida</a>
+        <p class="mt-4 text-sm text-white/60">Sabor e tradição em cada fatia.</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Contato</h3>
+        <ul class="space-y-2 text-sm">
+          <li>📞 <a href="tel:+5516988485546" class="hover:text-brand-orange transition">16 988485546</a></li>
+          <li>📍 Ribeirão Preto, SP</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Redes sociais</h3>
+        <div class="flex gap-4 text-sm">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="hover:text-brand-orange transition">Instagram</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" class="hover:text-brand-orange transition">Facebook</a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">
+      © <span id="year"></span> Pizzaria Almeida. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a href="https://wa.me/5516988485546" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp"
+     class="pulse-ring fixed bottom-5 right-5 z-50 w-16 h-16 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white flex items-center justify-center shadow-2xl transition transform hover:scale-110">
+    <svg class="w-9 h-9" viewBox="0 0 32 32" fill="currentColor"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16.003 3zm0 23.6c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.98 1.02 1.06-3.88-.26-.4A10.57 10.57 0 0 1 5.4 16c0-5.85 4.76-10.6 10.6-10.6S26.6 10.15 26.6 16 21.85 26.6 16 26.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
+  </a>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+  </script>
+</body>
+</html>
