@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pizzaria Almeida | Massa Pan em Ribeirão Preto</title>
-<meta name="description" content="Pizzaria Almeida – Massa Pan. Veja o cardápio com fotos, escolha seu sabor e peça pelo WhatsApp!">
+<meta name="description" content="Pizzaria Almeida – Massa Pan. Monte sua sacola, escolha o tamanho, peça meio a meio e finalize pelo WhatsApp!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
@@ -15,6 +14,7 @@ tailwind.config={theme:{extend:{fontFamily:{sans:['Montserrat','sans-serif'],scr
 </script>
 <style>
 html{scroll-behavior:smooth}
+body.lock{overflow:hidden}
 .caps{text-transform:uppercase;letter-spacing:.22em;font-weight:700}
 .pulse-ring{animation:pr 2s infinite}
 @keyframes pr{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
@@ -22,164 +22,232 @@ html{scroll-behavior:smooth}
 .fade{animation:f .35s ease}
 @keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .ing{max-height:0;overflow:hidden;transition:max-height .3s ease,opacity .3s ease;opacity:0}
-.ing.open{max-height:200px;opacity:1}
+.ing.open{max-height:320px;opacity:1}
 .chev{transition:transform .3s ease}
 .open-btn .chev{transform:rotate(180deg)}
 .img-wrap img{transition:transform .6s ease}
 .card:hover .img-wrap img{transform:scale(1.06)}
+#drawer{transition:transform .35s ease}
+#overlay{transition:opacity .3s ease}
+.bump{animation:bump .4s ease}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+#tabs{scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body class="font-sans text-brand-ink bg-brand-cream antialiased">
 
 <header class="fixed top-0 inset-x-0 z-40 bg-white/90 backdrop-blur-md border-b border-black/5 shadow-sm">
-<div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-<a href="#inicio" class="leading-none text-center">
-<span class="block caps text-[9px] text-brand-ink tracking-[.3em]">Pizzaria</span>
-<span class="block font-script text-3xl text-brand-red -mt-1">Almeida</span>
-</a>
-<nav class="hidden md:flex items-center gap-8 text-xs caps text-brand-ink/70" style="letter-spacing:.14em">
-<a href="#cardapio" class="hover:text-brand-red transition">Cardápio</a>
-<a href="#servicos" class="hover:text-brand-red transition">Serviços</a>
-<a href="#sobre" class="hover:text-brand-red transition">Sobre</a>
-<a href="#depoimentos" class="hover:text-brand-red transition">Depoimentos</a>
-</nav>
-<a href="https://wa.me/5516988485546" target="_blank" rel="noopener" class="hidden sm:inline-flex bg-brand-red hover:bg-brand-dark text-white caps text-xs px-6 py-3 rounded-full transition shadow-lg" style="letter-spacing:.14em">Pedir agora</a>
-<button id="menuBtn" class="md:hidden p-2" aria-label="Abrir menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-</div>
-<div id="mobileMenu" class="hidden md:hidden bg-white border-t px-5 py-4 space-y-3 text-sm font-semibold">
-<a href="#cardapio" class="block">Cardápio</a><a href="#servicos" class="block">Serviços</a><a href="#sobre" class="block">Sobre</a><a href="#depoimentos" class="block">Depoimentos</a>
-</div>
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-3">
+    <a href="#inicio" class="leading-none text-center">
+      <span class="block caps text-[9px] text-brand-ink tracking-[.3em]">Pizzaria</span>
+      <span class="block font-script text-3xl text-brand-red -mt-1">Almeida</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-xs caps text-brand-ink/70" style="letter-spacing:.14em">
+      <a href="#cardapio" class="hover:text-brand-red transition">Cardápio</a>
+      <a href="#servicos" class="hover:text-brand-red transition">Serviços</a>
+      <a href="#sobre" class="hover:text-brand-red transition">Sobre</a>
+      <a href="#depoimentos" class="hover:text-brand-red transition">Depoimentos</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <button type="button" class="openCart relative inline-flex items-center gap-2 bg-brand-red hover:bg-brand-dark text-white caps text-xs px-4 sm:px-6 py-3 rounded-full transition shadow-lg" style="letter-spacing:.14em" aria-label="Abrir sacola">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zm3 0a3 3 0 0 1 6 0"/></svg>
+        <span class="hidden sm:inline">Sacola</span>
+        <span class="cartCount bg-brand-gold text-brand-ink rounded-full min-w-[1.4rem] h-6 px-1.5 text-[11px] flex items-center justify-center">0</span>
+      </button>
+      <button id="menuBtn" class="md:hidden p-2" aria-label="Abrir menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-5 py-4 space-y-3 text-sm font-semibold">
+    <a href="#cardapio" class="block">Cardápio</a><a href="#servicos" class="block">Serviços</a><a href="#sobre" class="block">Sobre</a><a href="#depoimentos" class="block">Depoimentos</a>
+  </div>
 </header>
 
 <main>
 <section id="inicio" class="relative min-h-screen flex items-center pt-16">
-<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80" alt="Pizza artesanal saindo do forno" class="absolute inset-0 w-full h-full object-cover">
-<div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20"></div>
-<div class="relative max-w-6xl mx-auto px-5 py-20">
-<span class="inline-block caps text-[11px] text-brand-gold border border-brand-gold/50 bg-black/30 px-4 py-2 rounded-full mb-6">Massa Pan • Ribeirão Preto</span>
-<h1 class="text-white max-w-3xl leading-none">
-<span class="block caps text-lg sm:text-2xl tracking-[.35em]">Pizzaria</span>
-<span class="block font-script text-7xl sm:text-8xl lg:text-9xl text-brand-gold -mt-1">Almeida</span>
-</h1>
-<p class="mt-6 text-lg sm:text-xl text-white/90 max-w-xl font-medium">Pizzas na Massa Pan, com ingredientes selecionados, saindo quentinhas para a sua mesa. A partir de R$ 25!</p>
-<div class="mt-10 flex flex-col sm:flex-row gap-4">
-<a href="https://wa.me/5516988485546?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-dark text-white caps text-sm px-9 py-4 rounded-full shadow-2xl shadow-black/40 transition hover:-translate-y-1" style="letter-spacing:.14em">Faça seu pedido</a>
-<a href="#cardapio" class="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/40 text-white caps text-sm px-9 py-4 rounded-full backdrop-blur hover:bg-white/20 transition" style="letter-spacing:.14em">Ver cardápio</a>
-</div>
-</div>
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80" alt="Pizza artesanal saindo do forno" class="absolute inset-0 w-full h-full object-cover">
+  <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20"></div>
+  <div class="relative max-w-6xl mx-auto px-5 py-20">
+    <span class="inline-block caps text-[11px] text-brand-gold border border-brand-gold/50 bg-black/30 px-4 py-2 rounded-full mb-6">Massa Pan • Ribeirão Preto</span>
+    <h1 class="text-white max-w-3xl leading-none">
+      <span class="block caps text-lg sm:text-2xl tracking-[.35em]">Pizzaria</span>
+      <span class="block font-script text-7xl sm:text-8xl lg:text-9xl text-brand-gold -mt-1">Almeida</span>
+    </h1>
+    <p class="mt-6 text-lg sm:text-xl text-white/90 max-w-xl font-medium">Monte sua sacola, escolha o tamanho e peça até meio a meio. A partir de R$ 25!</p>
+    <div class="mt-10 flex flex-col sm:flex-row gap-4">
+      <a href="#cardapio" class="inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-dark text-white caps text-sm px-9 py-4 rounded-full shadow-2xl shadow-black/40 transition hover:-translate-y-1" style="letter-spacing:.14em">Fazer meu pedido</a>
+      <button type="button" class="openHalf inline-flex items-center justify-center gap-2 bg-white/10 border border-white/40 text-white caps text-sm px-9 py-4 rounded-full backdrop-blur hover:bg-white/20 transition" style="letter-spacing:.14em">Pizza meio a meio</button>
+    </div>
+  </div>
 </section>
 
-<section id="cardapio" class="py-20 lg:py-28 bg-brand-cream">
-<div class="max-w-6xl mx-auto px-5">
-<div class="text-center max-w-2xl mx-auto">
-<span class="caps text-xs text-brand-green">Cardápio</span>
-<h2 class="font-script text-6xl sm:text-7xl text-brand-red mt-2 leading-tight">Nosso Cardápio</h2>
-<p class="mt-3 text-brand-ink/70">Escolha o sabor, toque em “Quais os ingredientes?” e peça pelo WhatsApp.</p>
-</div>
+<section id="cardapio" class="py-16 sm:py-20 lg:py-28 bg-brand-cream">
+  <div class="max-w-6xl mx-auto px-3 sm:px-5">
+    <div class="text-center max-w-2xl mx-auto">
+      <span class="caps text-xs text-brand-green">Cardápio</span>
+      <h2 class="font-script text-6xl sm:text-7xl text-brand-red mt-2 leading-tight">Nosso Cardápio</h2>
+      <p class="mt-3 text-brand-ink/70 px-2">Escolha o tamanho, adicione à sacola e finalize pelo WhatsApp.</p>
+    </div>
 
-<div class="mt-10 flex flex-wrap justify-center gap-3" id="tabs"></div>
+    <div class="mt-8 sm:mt-10 flex sm:flex-wrap sm:justify-center gap-2 sm:gap-3 overflow-x-auto sm:overflow-visible pb-1" id="tabs"></div>
 
-<div id="priceBar" class="mt-8 flex justify-center">
-  <div class="inline-flex items-stretch rounded-2xl overflow-hidden shadow-lg text-white text-center">
-    <div class="bg-brand-deep px-6 py-3 caps text-xs flex items-center" style="letter-spacing:.14em">Valores</div>
-    <div class="bg-brand-green px-6 py-3"><p class="text-2xl font-extrabold">P <span class="text-sm font-semibold">R$</span> 25</p><p class="text-[11px] caps" style="letter-spacing:.1em">4 pedaços</p></div>
-    <div class="bg-brand-green px-6 py-3 border-l border-white/20"><p class="text-2xl font-extrabold">G <span class="text-sm font-semibold">R$</span> 40</p><p class="text-[11px] caps" style="letter-spacing:.1em">8 pedaços</p></div>
+    <div id="priceBar" class="mt-6 sm:mt-8 flex flex-col items-center gap-4">
+      <div class="inline-flex items-stretch rounded-2xl overflow-hidden shadow-lg text-white text-center">
+        <div class="bg-brand-deep px-4 sm:px-6 py-3 caps text-xs flex items-center" style="letter-spacing:.14em">Valores</div>
+        <div class="bg-brand-green px-4 sm:px-6 py-3"><p class="text-xl sm:text-2xl font-extrabold">P <span class="text-sm font-semibold">R$</span> 25</p><p class="text-[10px] sm:text-[11px] caps" style="letter-spacing:.1em">4 pedaços</p></div>
+        <div class="bg-brand-green px-4 sm:px-6 py-3 border-l border-white/20"><p class="text-xl sm:text-2xl font-extrabold">G <span class="text-sm font-semibold">R$</span> 40</p><p class="text-[10px] sm:text-[11px] caps" style="letter-spacing:.1em">8 pedaços</p></div>
+      </div>
+      <button type="button" class="openHalf inline-flex items-center gap-2 bg-brand-gold hover:bg-yellow-300 text-brand-ink caps text-xs px-7 py-3.5 rounded-full shadow-lg transition hover:-translate-y-0.5" style="letter-spacing:.14em">🍕 Montar pizza meio a meio</button>
+    </div>
+
+    <div id="grid" class="mt-8 sm:mt-10 grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 items-start"></div>
+    <p class="mt-8 text-center text-sm text-brand-ink/60">📍 Rua Hélio Pinto Cardoso, 517 – Jd. Anhanguera • 📞 (16) 98848-5546</p>
   </div>
-</div>
-
-<div id="grid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start"></div>
-<p class="mt-8 text-center text-sm text-brand-ink/60">📍 Rua Hélio Pinto Cardoso, 517 – Jd. Anhanguera • 📞 (16) 98848-5546</p>
-
-</div>
 </section>
 
 <section id="servicos" class="py-20 lg:py-28 bg-white">
-<div class="max-w-6xl mx-auto px-5">
-<div class="text-center"><span class="caps text-xs text-brand-green">Serviços</span><h2 class="font-script text-6xl text-brand-red mt-2">Praticidade do pedido à entrega</h2></div>
-<div class="mt-14 grid md:grid-cols-3 gap-8">
-<div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1"><div class="w-14 h-14 rounded-2xl bg-brand-red text-white flex items-center justify-center text-2xl shadow-lg">🛵</div><h3 class="mt-6 text-lg font-bold">Entrega Rápida e Segura</h3><p class="mt-3 text-brand-ink/70">Sua pizza quentinha em minutos!</p></div>
-<div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1"><div class="w-14 h-14 rounded-2xl bg-brand-green text-white flex items-center justify-center text-2xl shadow-lg">🍕</div><h3 class="mt-6 text-lg font-bold">Diversidade de Sabores</h3><p class="mt-3 text-brand-ink/70">Mais de 35 sabores salgados e 5 doces. Do clássico ao inusitado!</p></div>
-<div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1"><div class="w-14 h-14 rounded-2xl bg-brand-ink text-white flex items-center justify-center text-2xl shadow-lg">💬</div><h3 class="mt-6 text-lg font-bold">Atendimento Personalizado</h3><p class="mt-3 text-brand-ink/70">Nossa equipe te ajuda a escolher a melhor opção.</p></div>
-</div>
-</div>
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center"><span class="caps text-xs text-brand-green">Serviços</span><h2 class="font-script text-6xl text-brand-red mt-2">Praticidade do pedido à entrega</h2></div>
+    <div class="mt-14 grid md:grid-cols-3 gap-8">
+      <div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1"><div class="w-14 h-14 rounded-2xl bg-brand-red text-white flex items-center justify-center text-2xl shadow-lg">🛵</div><h3 class="mt-6 text-lg font-bold">Entrega Rápida e Segura</h3><p class="mt-3 text-brand-ink/70">Sua pizza quentinha em minutos!</p></div>
+      <div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1"><div class="w-14 h-14 rounded-2xl bg-brand-green text-white flex items-center justify-center text-2xl shadow-lg">🍕</div><h3 class="mt-6 text-lg font-bold">Meio a Meio</h3><p class="mt-3 text-brand-ink/70">Não consegue escolher? Peça dois sabores na mesma pizza!</p></div>
+      <div class="bg-brand-cream rounded-3xl p-8 shadow-md hover:shadow-xl transition hover:-translate-y-1"><div class="w-14 h-14 rounded-2xl bg-brand-ink text-white flex items-center justify-center text-2xl shadow-lg">💬</div><h3 class="mt-6 text-lg font-bold">Atendimento Personalizado</h3><p class="mt-3 text-brand-ink/70">Nossa equipe te ajuda a escolher a melhor opção.</p></div>
+    </div>
+  </div>
 </section>
 
 <section id="sobre" class="py-20 lg:py-28">
-<div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
-<div>
-<span class="caps text-xs text-brand-green">Sobre</span>
-<h2 class="font-script text-6xl sm:text-7xl text-brand-red mt-2">Nossa História</h2>
-<p class="mt-6 text-lg text-brand-ink/75 leading-relaxed">A Pizzaria Almeida nasceu do amor pela culinária e do desejo de oferecer a melhor experiência em pizza. Com a nossa Massa Pan, coberturas generosas e um compromisso inabalável com a qualidade, levamos o sabor até você, em cada fatia.</p>
-<ul class="mt-8 grid grid-cols-3 gap-4 text-center">
-<li class="bg-white rounded-2xl p-4 shadow"><span class="block text-2xl">🍅</span><span class="block mt-1 text-xs font-bold">Ingredientes selecionados</span></li>
-<li class="bg-white rounded-2xl p-4 shadow"><span class="block text-2xl">📜</span><span class="block mt-1 text-xs font-bold">Receitas da casa</span></li>
-<li class="bg-white rounded-2xl p-4 shadow"><span class="block text-2xl">❤️</span><span class="block mt-1 text-xs font-bold">Feito com carinho</span></li>
-</ul>
-</div>
-<div class="relative"><div class="absolute -inset-3 bg-brand-green/25 rounded-[2rem] rotate-2"></div>
-<img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=1000&q=80" alt="Pizzaiolo preparando pizza" class="relative rounded-[2rem] shadow-2xl w-full h-96 object-cover" loading="lazy"></div>
-</div>
+  <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <span class="caps text-xs text-brand-green">Sobre</span>
+      <h2 class="font-script text-6xl sm:text-7xl text-brand-red mt-2">Nossa História</h2>
+      <p class="mt-6 text-lg text-brand-ink/75 leading-relaxed">A Pizzaria Almeida nasceu do amor pela culinária e do desejo de oferecer a melhor experiência em pizza. Com a nossa Massa Pan, coberturas generosas e um compromisso inabalável com a qualidade, levamos o sabor até você, em cada fatia.</p>
+      <ul class="mt-8 grid grid-cols-3 gap-4 text-center">
+        <li class="bg-white rounded-2xl p-4 shadow"><span class="block text-2xl">🍅</span><span class="block mt-1 text-xs font-bold">Ingredientes selecionados</span></li>
+        <li class="bg-white rounded-2xl p-4 shadow"><span class="block text-2xl">📜</span><span class="block mt-1 text-xs font-bold">Receitas da casa</span></li>
+        <li class="bg-white rounded-2xl p-4 shadow"><span class="block text-2xl">❤️</span><span class="block mt-1 text-xs font-bold">Feito com carinho</span></li>
+      </ul>
+    </div>
+    <div class="relative"><div class="absolute -inset-3 bg-brand-green/25 rounded-[2rem] rotate-2"></div>
+      <img src="https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&w=1000&q=80" alt="Pizzaiolo preparando pizza" class="relative rounded-[2rem] shadow-2xl w-full h-96 object-cover" loading="lazy"></div>
+  </div>
 </section>
 
 <section id="depoimentos" class="py-20 lg:py-28 bg-white">
-<div class="max-w-6xl mx-auto px-5">
-<div class="text-center"><span class="caps text-xs text-brand-green">Depoimentos</span><h2 class="font-script text-6xl text-brand-red mt-2">O que nossos clientes dizem</h2></div>
-<div class="mt-14 grid md:grid-cols-3 gap-8" id="reviews"></div>
-</div>
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="text-center"><span class="caps text-xs text-brand-green">Depoimentos</span><h2 class="font-script text-6xl text-brand-red mt-2">O que nossos clientes dizem</h2></div>
+    <div class="mt-14 grid md:grid-cols-3 gap-8" id="reviews"></div>
+  </div>
 </section>
 
 <section id="contato" class="relative py-24 lg:py-32">
-<img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1920&q=80" alt="Pizza de calabresa fumegante" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
-<div class="absolute inset-0 bg-brand-dark/85"></div>
-<div class="relative max-w-3xl mx-auto px-5 text-center text-white">
-<h2 class="font-script text-6xl sm:text-8xl text-brand-gold">Pronto para saborear?</h2>
-<p class="mt-6 text-lg sm:text-xl text-white/90">Peça agora e experimente a Massa Pan da Pizzaria Almeida!</p>
-<a href="https://wa.me/5516988485546?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido." target="_blank" rel="noopener" class="mt-10 inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5a] text-white caps text-sm px-10 py-4 rounded-full shadow-2xl transition hover:-translate-y-1" style="letter-spacing:.14em">Pedir pelo WhatsApp</a>
-</div>
+  <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1920&q=80" alt="Pizza de calabresa fumegante" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+  <div class="absolute inset-0 bg-brand-dark/85"></div>
+  <div class="relative max-w-3xl mx-auto px-5 text-center text-white">
+    <h2 class="font-script text-6xl sm:text-8xl text-brand-gold">Pronto para saborear?</h2>
+    <p class="mt-6 text-lg sm:text-xl text-white/90">Monte sua sacola e experimente a Massa Pan da Pizzaria Almeida!</p>
+    <a href="#cardapio" class="mt-10 inline-flex items-center gap-3 bg-brand-red hover:bg-brand-dark text-white caps text-sm px-10 py-4 rounded-full shadow-2xl transition hover:-translate-y-1" style="letter-spacing:.14em">Ver cardápio</a>
+  </div>
 </section>
 </main>
 
 <footer class="bg-brand-ink text-white/80">
-<div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-3 gap-10">
-<div><span class="block caps text-[10px] text-white tracking-[.3em]">Pizzaria</span><span class="block font-script text-4xl text-brand-gold -mt-1">Almeida</span><p class="mt-2 caps text-[10px] text-white/50" style="letter-spacing:.3em">Massa Pan</p></div>
-<div><h3 class="caps text-xs text-white mb-4" style="letter-spacing:.16em">Contato</h3><ul class="space-y-2 text-sm"><li>📞 <a href="tel:+5516988485546" class="hover:text-brand-gold transition">(16) 98848-5546</a></li><li>📍 Rua Hélio Pinto Cardoso, 517 – Jd. Anhanguera</li></ul></div>
-<div><h3 class="caps text-xs text-white mb-4" style="letter-spacing:.16em">Redes sociais</h3><div class="flex gap-4 text-sm"><a href="https://www.instagram.com/" target="_blank" rel="noopener" class="hover:text-brand-gold transition">Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener" class="hover:text-brand-gold transition">Facebook</a></div></div>
-</div>
-<div class="border-t border-white/10 py-5 text-center text-xs text-white/50">© <span id="year"></span> Pizzaria Almeida. Todos os direitos reservados.</div>
+  <div class="max-w-6xl mx-auto px-5 py-14 grid md:grid-cols-3 gap-10">
+    <div><span class="block caps text-[10px] text-white tracking-[.3em]">Pizzaria</span><span class="block font-script text-4xl text-brand-gold -mt-1">Almeida</span><p class="mt-2 caps text-[10px] text-white/50" style="letter-spacing:.3em">Massa Pan</p></div>
+    <div><h3 class="caps text-xs text-white mb-4" style="letter-spacing:.16em">Contato</h3><ul class="space-y-2 text-sm"><li>📞 <a href="tel:+5516988485546" class="hover:text-brand-gold transition">(16) 98848-5546</a></li><li>📍 Rua Hélio Pinto Cardoso, 517 – Jd. Anhanguera</li></ul></div>
+    <div><h3 class="caps text-xs text-white mb-4" style="letter-spacing:.16em">Redes sociais</h3><div class="flex gap-4 text-sm"><a href="https://www.instagram.com/" target="_blank" rel="noopener" class="hover:text-brand-gold transition">Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener" class="hover:text-brand-gold transition">Facebook</a></div></div>
+  </div>
+  <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">© <span id="year"></span> Pizzaria Almeida. Todos os direitos reservados.</div>
 </footer>
 
-<a href="https://wa.me/5516988485546" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp" class="pulse-ring fixed bottom-5 right-5 z-50 w-16 h-16 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white flex items-center justify-center shadow-2xl transition hover:scale-110">
-<svg class="w-9 h-9" viewBox="0 0 32 32" fill="currentColor"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16.003 3zm0 23.6c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.98 1.02 1.06-3.88-.26-.4A10.57 10.57 0 0 1 5.4 16c0-5.85 4.76-10.6 10.6-10.6S26.6 10.15 26.6 16 21.85 26.6 16 26.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
+<!-- Botões flutuantes -->
+<button type="button" class="openCart fixed bottom-24 right-5 z-40 w-16 h-16 rounded-full bg-brand-red hover:bg-brand-dark text-white flex items-center justify-center shadow-2xl transition hover:scale-110" aria-label="Abrir sacola">
+  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zm3 0a3 3 0 0 1 6 0"/></svg>
+  <span class="cartCount absolute -top-1 -right-1 bg-brand-gold text-brand-ink rounded-full min-w-[1.5rem] h-6 px-1.5 text-xs font-bold flex items-center justify-center">0</span>
+</button>
+<a href="https://wa.me/5516988485546" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp" class="pulse-ring fixed bottom-5 right-5 z-40 w-16 h-16 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white flex items-center justify-center shadow-2xl transition hover:scale-110">
+  <svg class="w-9 h-9" viewBox="0 0 32 32" fill="currentColor"><path d="M16.003 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.7-1.72A12.94 12.94 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16.003 3zm0 23.6c-1.95 0-3.86-.53-5.53-1.52l-.4-.24-3.98 1.02 1.06-3.88-.26-.4A10.57 10.57 0 0 1 5.4 16c0-5.85 4.76-10.6 10.6-10.6S26.6 10.15 26.6 16 21.85 26.6 16 26.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.34-.5-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.62s1.13 3.04 1.29 3.25c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
 </a>
 
+<!-- Toast -->
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-6 z-[70] bg-brand-ink text-white text-sm font-semibold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 max-w-[90vw] text-center"></div>
+
+<!-- Overlay + Sacola -->
+<div id="overlay" class="fixed inset-0 z-50 bg-black/60 opacity-0 pointer-events-none"></div>
+<aside id="drawer" class="fixed top-0 right-0 z-[60] h-full w-full max-w-md bg-white shadow-2xl translate-x-full flex flex-col" aria-label="Sacola de pedidos">
+  <div class="flex items-center justify-between px-5 py-4 border-b">
+    <h2 class="font-script text-4xl text-brand-red">Minha Sacola</h2>
+    <button type="button" id="closeCart" class="p-2 text-2xl leading-none" aria-label="Fechar sacola">✕</button>
+  </div>
+  <div id="cartList" class="flex-1 overflow-y-auto px-5 py-4 space-y-3"></div>
+  <div id="cartFoot" class="border-t px-5 py-4 space-y-3 bg-brand-cream">
+    <div class="flex gap-2 text-sm font-semibold">
+      <label class="flex-1"><input type="radio" name="tipo" value="Entrega" class="sr-only peer" checked><span class="block text-center rounded-full border border-brand-ink/15 bg-white py-2 cursor-pointer peer-checked:bg-brand-green peer-checked:text-white peer-checked:border-brand-green">🛵 Entrega</span></label>
+      <label class="flex-1"><input type="radio" name="tipo" value="Retirada" class="sr-only peer"><span class="block text-center rounded-full border border-brand-ink/15 bg-white py-2 cursor-pointer peer-checked:bg-brand-green peer-checked:text-white peer-checked:border-brand-green">🏪 Retirada</span></label>
+    </div>
+    <input id="fNome" type="text" placeholder="Seu nome *" class="w-full rounded-xl border border-brand-ink/15 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green">
+    <input id="fEnd" type="text" placeholder="Endereço de entrega (rua, número, bairro)" class="w-full rounded-xl border border-brand-ink/15 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green">
+    <input id="fObs" type="text" placeholder="Observações (ex.: sem cebola, troco para R$ 50)" class="w-full rounded-xl border border-brand-ink/15 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-green">
+    <div class="flex items-center justify-between pt-1"><span class="caps text-xs text-brand-ink/60" style="letter-spacing:.14em">Total</span><span id="cartTotal" class="text-2xl font-extrabold text-brand-red">R$ 0,00</span></div>
+    <button type="button" id="sendOrder" class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebe5a] text-white caps text-xs px-6 py-4 rounded-full shadow-lg transition" style="letter-spacing:.12em">Finalizar pedido no WhatsApp</button>
+    <p class="text-[11px] text-center text-brand-ink/50">O valor da entrega, se houver, é combinado pelo WhatsApp.</p>
+  </div>
+</aside>
+
+<!-- Modal meio a meio -->
+<div id="halfModal" class="fixed inset-0 z-[65] hidden items-end sm:items-center justify-center p-0 sm:p-5">
+  <div id="halfBg" class="absolute inset-0 bg-black/60"></div>
+  <div class="relative bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] overflow-y-auto fade">
+    <div class="flex items-center justify-between px-6 pt-5">
+      <h2 class="font-script text-4xl text-brand-red">Pizza Meio a Meio</h2>
+      <button type="button" id="halfClose" class="p-2 text-2xl leading-none" aria-label="Fechar">✕</button>
+    </div>
+    <div class="px-6 pb-6 pt-2 space-y-4">
+      <div>
+        <p class="caps text-[11px] text-brand-ink/60 mb-2" style="letter-spacing:.14em">Tamanho</p>
+        <div class="grid grid-cols-2 gap-3" id="halfSize"></div>
+      </div>
+      <div>
+        <label class="caps text-[11px] text-brand-ink/60" style="letter-spacing:.14em" for="half1">1ª metade</label>
+        <select id="half1" class="mt-2 w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-green"></select>
+      </div>
+      <div>
+        <label class="caps text-[11px] text-brand-ink/60" style="letter-spacing:.14em" for="half2">2ª metade</label>
+        <select id="half2" class="mt-2 w-full rounded-xl border border-brand-ink/15 px-4 py-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-green"></select>
+      </div>
+      <div id="halfPreview" class="rounded-2xl bg-brand-cream p-4 text-sm"></div>
+      <p id="halfErr" class="hidden text-sm font-semibold text-brand-red"></p>
+      <button type="button" id="halfAdd" class="w-full inline-flex items-center justify-center bg-brand-red hover:bg-brand-dark text-white caps text-xs px-6 py-4 rounded-full shadow-lg transition" style="letter-spacing:.12em">Adicionar à sacola</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const WA="https://wa.me/5516988485546?text=";
+const PHONE="5516988485546";
 const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=70`;
 const FALLBACK=U("1513104890138-7c749659a591");
+const PRICE={P:25,G:40};
+const SLICES={P:4,G:8};
+const fmt=n=>"R$ "+n.toFixed(2).replace(".",",");
 
-/* Bancos de fotos por tipo de cobertura (Unsplash) */
 const POOL={
-calabresa:["1628840042765-356cda07504e","1604382354936-07c5d9983bd3","1513104890138-7c749659a591"],
-frango:["1594007654729-407eedc4be65","1595854341625-f33ee10dbf94","1571066811602-716837d681de"],
-verde:["1574071318508-1cdbab80d002","1520201163981-8cc95007dd2a","1593560708920-61dd98c46a4e"],
-carne:["1565299624946-b28f40a0ae38","1571407970349-bc81e7e96d47","1534308983496-4fabb1a015ee"],
-queijo:["1593560708920-61dd98c46a4e","1574071318508-1cdbab80d002","1571066811602-716837d681de"],
-doce:["1578985545062-69928b1d9587","1513104890138-7c749659a591"]
+  calabresa:["1628840042765-356cda07504e","1604382354936-07c5d9983bd3","1513104890138-7c749659a591"],
+  frango:["1594007654729-407eedc4be65","1595854341625-f33ee10dbf94","1571066811602-716837d681de"],
+  verde:["1574071318508-1cdbab80d002","1520201163981-8cc95007dd2a","1593560708920-61dd98c46a4e"],
+  carne:["1565299624946-b28f40a0ae38","1571407970349-bc81e7e96d47","1534308983496-4fabb1a015ee"],
+  queijo:["1593560708920-61dd98c46a4e","1574071318508-1cdbab80d002","1571066811602-716837d681de"],
+  doce:["1578985545062-69928b1d9587","1513104890138-7c749659a591"]
 };
 function poolFor(name){
-const n=name.toLowerCase();
-if(n.includes("calabresa")||n.includes("baiana")||n.includes("toscana")||n.includes("pizzaiolo"))return POOL.calabresa;
-if(n.includes("frango")||n.includes("beirute")||n.includes("caipira"))return POOL.frango;
-if(n.includes("brócolis")||n.includes("vegetariana")||n.includes("marguerita")||n.includes("alho")||n.includes("atum"))return POOL.verde;
-if(n.includes("queijo")||n.includes("mussarela")||n.includes("milho"))return POOL.queijo;
-return POOL.carne;
+  const n=name.toLowerCase();
+  if(n.includes("calabresa")||n.includes("baiana")||n.includes("toscana")||n.includes("pizzaiolo"))return POOL.calabresa;
+  if(n.includes("frango")||n.includes("beirute")||n.includes("caipira"))return POOL.frango;
+  if(n.includes("brócolis")||n.includes("vegetariana")||n.includes("marguerita")||n.includes("alho")||n.includes("atum"))return POOL.verde;
+  if(n.includes("queijo")||n.includes("mussarela")||n.includes("milho"))return POOL.queijo;
+  return POOL.carne;
 }
 let counter=0;
-function photoFor(name,doce){
-const pool=doce?POOL.doce:poolFor(name);
-const id=pool[counter++%pool.length];
-return U(id);
-}
+function photoFor(name,doce){const pool=doce?POOL.doce:poolFor(name);return U(pool[counter++%pool.length]);}
 
 const SAL=[
 ["Americana","mussarela, presunto, ovo, bacon, tomate e orégano."],
@@ -219,85 +287,225 @@ const SAL=[
 ["4 Queijos","mussarela, requeijão cremoso, cream cheese, gorgonzola e orégano."],
 ["Toscana Tradicional","mussarela, calabresa moída, cebola e orégano."],
 ["Vegetariana","mussarela, cebola, brócolis, tomate, manjericão, cream cheese e orégano."]
-].map(p=>[p[0],"Molho de tomate, "+p[1]]);
+].map(p=>({name:p[0],ing:"Molho de tomate, "+p[1],kind:"salgada"}));
 const DOC=[
 ["Brigadeiro","Brigadeiro e granulado."],
 ["Chocolate","Creme de leite e chocolate com avelã."],
 ["Chocolate da Casa","Creme de leite, chocolate com avelã e bombom picado."],
 ["Preferida das Crianças","Chocolate com avelã e confete."],
 ["Romeu e Julieta","Mussarela e goiabada."]
-];
+].map(p=>({name:p[0],ing:p[1],kind:"doce"}));
+const ALL=SAL.concat(DOC);
 const BEB=[["Coca-Cola 2L","Normal e zero",16],["Guaraná Antárctica 2L","",12],["Jáboti 2L","",8],["Água 500ml","",5],["Heineken Long Neck 330ml","",10]];
 const BOR=[["Mussarela","",10],["Cream Cheese","",10],["Requeijão","",7],["Cheddar","",10],["Chocolate","",10]];
-const TABS=[{id:"sal",label:"🍕 Pizzas Salgadas"},{id:"doc",label:"🍫 Pizzas Doces"},{id:"beb",label:"🥤 Bebidas"},{id:"bor",label:"🧀 Bordas Recheadas"}];
+const TABS=[{id:"sal",label:"🍕 Salgadas"},{id:"doc",label:"🍫 Doces"},{id:"beb",label:"🥤 Bebidas"},{id:"bor",label:"🧀 Bordas"}];
 
-const tabsEl=document.getElementById("tabs"),grid=document.getElementById("grid"),bar=document.getElementById("priceBar");
-const wa=t=>WA+encodeURIComponent(t);
-const esc=s=>s.replace(/"/g,"&quot;");
+const $=s=>document.querySelector(s);
+const tabsEl=$("#tabs"),grid=$("#grid"),bar=$("#priceBar");
+const GRID_PIZZA="mt-8 sm:mt-10 grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 items-start";
+const GRID_ITEM="mt-8 sm:mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 items-start";
 
-function pizzaCard(p,tipo){
-const doce=tipo==="doce";
-const img=photoFor(p[0],doce);
-const msg=wa(`Olá! Quero uma pizza ${tipo} de ${p[0]}. Tamanho: `);
-return `<article class="card fade bg-white rounded-3xl shadow-md hover:shadow-xl transition overflow-hidden flex flex-col">
-<div class="img-wrap relative aspect-[4/3] overflow-hidden bg-brand-cream">
-<img src="${img}" alt="Pizza ${esc(p[0])}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK}'">
-<div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
-<div class="absolute bottom-3 left-3 flex gap-2 text-[11px] font-bold">
-<span class="bg-white text-brand-deep px-3 py-1 rounded-full shadow">P R$ 25</span>
-<span class="bg-brand-gold text-brand-ink px-3 py-1 rounded-full shadow">G R$ 40</span>
-</div>
-</div>
-<div class="p-5 flex flex-col flex-1">
-<h3 class="font-script text-3xl text-brand-red leading-tight">${p[0]}</h3>
-<button type="button" class="ing-btn mt-2 inline-flex items-center gap-1 self-start text-xs font-bold text-brand-green hover:text-brand-deep transition" aria-expanded="false">
-Quais os ingredientes?
-<svg class="chev w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-</button>
-<div class="ing"><p class="pt-2 text-sm text-brand-ink/70 leading-relaxed">${p[1]}</p></div>
-<a href="${msg}" target="_blank" rel="noopener" class="mt-5 inline-flex items-center justify-center gap-2 bg-brand-red hover:bg-brand-dark text-white caps text-[11px] px-5 py-3 rounded-full transition" style="letter-spacing:.12em">Pedir esta pizza</a>
-</div>
-</article>`;
+/* ---------- Sacola ---------- */
+let cart=[];
+function addItem(item){
+  const f=cart.find(c=>c.key===item.key);
+  if(f)f.qty++;else cart.push(Object.assign({qty:1},item));
+  renderCart();
+  document.querySelectorAll(".cartCount").forEach(e=>{e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")});
+  toast("✔ Adicionado à sacola: "+item.title);
 }
-function itemCard(i,cat){
-return `<article class="fade bg-white rounded-3xl p-6 shadow-md flex items-center justify-between gap-4 border-l-4 border-brand-green">
-<div><h3 class="font-bold text-lg">${i[0]}</h3>${i[1]?`<p class="text-sm text-brand-ink/60">${i[1]}</p>`:""}
-<a href="${wa(`Olá! Quero ${cat}: ${i[0]}.`)}" target="_blank" rel="noopener" class="mt-2 inline-block caps text-[11px] text-brand-red hover:underline" style="letter-spacing:.12em">Pedir</a></div>
-<span class="text-2xl font-extrabold text-brand-red whitespace-nowrap">R$ ${i[2]}</span></article>`;
+function renderCart(){
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  const total=cart.reduce((s,c)=>s+c.qty*c.price,0);
+  document.querySelectorAll(".cartCount").forEach(e=>e.textContent=count);
+  $("#cartTotal").textContent=fmt(total);
+  const list=$("#cartList");
+  if(!cart.length){
+    list.innerHTML=`<div class="text-center py-16 text-brand-ink/60"><div class="text-5xl">🛍️</div><p class="mt-3 font-semibold">Sua sacola está vazia</p><p class="text-sm mt-1">Escolha suas pizzas no cardápio.</p></div>`;
+    $("#cartFoot").classList.add("hidden");return;
+  }
+  $("#cartFoot").classList.remove("hidden");
+  list.innerHTML=cart.map(c=>`<div class="bg-brand-cream rounded-2xl p-4 flex gap-3">
+    <div class="flex-1 min-w-0">
+      <p class="font-bold leading-snug">${c.title}</p>
+      <p class="text-xs text-brand-ink/60 mt-0.5">${c.detail}</p>
+      <div class="mt-3 flex items-center gap-3">
+        <div class="inline-flex items-center bg-white rounded-full shadow text-sm font-bold">
+          <button type="button" data-act="dec" data-key="${c.key}" class="w-8 h-8 rounded-full hover:bg-brand-red hover:text-white transition" aria-label="Diminuir">−</button>
+          <span class="w-7 text-center">${c.qty}</span>
+          <button type="button" data-act="inc" data-key="${c.key}" class="w-8 h-8 rounded-full hover:bg-brand-green hover:text-white transition" aria-label="Aumentar">+</button>
+        </div>
+        <button type="button" data-act="del" data-key="${c.key}" class="text-xs text-brand-red font-semibold hover:underline">Remover</button>
+      </div>
+    </div>
+    <div class="font-extrabold text-brand-red whitespace-nowrap">${fmt(c.price*c.qty)}</div>
+  </div>`).join("");
+}
+$("#cartList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const i=cart.findIndex(c=>c.key===b.dataset.key);if(i<0)return;
+  if(b.dataset.act==="inc")cart[i].qty++;
+  if(b.dataset.act==="dec"){cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1)}
+  if(b.dataset.act==="del")cart.splice(i,1);
+  renderCart();
+});
+function openCart(){$("#drawer").classList.remove("translate-x-full");$("#overlay").classList.remove("opacity-0","pointer-events-none");document.body.classList.add("lock")}
+function closeCart(){$("#drawer").classList.add("translate-x-full");$("#overlay").classList.add("opacity-0","pointer-events-none");document.body.classList.remove("lock")}
+document.querySelectorAll(".openCart").forEach(b=>b.addEventListener("click",openCart));
+$("#closeCart").addEventListener("click",closeCart);
+$("#overlay").addEventListener("click",closeCart);
+
+let tt;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.remove("opacity-0");clearTimeout(tt);tt=setTimeout(()=>t.classList.add("opacity-0"),1800)}
+
+function syncTipo(){const ent=document.querySelector('input[name="tipo"]:checked').value==="Entrega";$("#fEnd").style.display=ent?"block":"none"}
+document.querySelectorAll('input[name="tipo"]').forEach(r=>r.addEventListener("change",syncTipo));syncTipo();
+
+$("#sendOrder").addEventListener("click",()=>{
+  const nome=$("#fNome").value.trim();
+  const tipo=document.querySelector('input[name="tipo"]:checked').value;
+  const end=$("#fEnd").value.trim();
+  if(!cart.length)return;
+  if(!nome){$("#fNome").focus();$("#fNome").classList.add("ring-2","ring-brand-red");toast("Informe seu nome");return}
+  if(tipo==="Entrega"&&!end){$("#fEnd").focus();$("#fEnd").classList.add("ring-2","ring-brand-red");toast("Informe o endereço de entrega");return}
+  const total=cart.reduce((s,c)=>s+c.qty*c.price,0);
+  let m="Olá, Pizzaria Almeida! Quero fazer um pedido:\n\n";
+  cart.forEach(c=>{m+=`• ${c.qty}x ${c.title}\n   ${c.detail} — ${fmt(c.price*c.qty)}\n`});
+  m+=`\n*Total: ${fmt(total)}*\n\nNome: ${nome}\nTipo: ${tipo}`;
+  if(tipo==="Entrega")m+=`\nEndereço: ${end}`;
+  const obs=$("#fObs").value.trim();if(obs)m+=`\nObs.: ${obs}`;
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,"_blank");
+});
+["fNome","fEnd"].forEach(id=>$("#"+id).addEventListener("input",e=>e.target.classList.remove("ring-2","ring-brand-red")));
+
+/* ---------- Cardápio ---------- */
+function sizePills(name,def){
+  return `<div class="grid grid-cols-2 gap-1 sm:gap-2">`+["P","G"].map(s=>`<label class="cursor-pointer"><input type="radio" name="${name}" value="${s}" class="sr-only peer" ${s===def?"checked":""}>
+  <span class="block text-center rounded-lg sm:rounded-xl border-2 border-brand-ink/10 py-1 sm:py-2 text-[10px] sm:text-xs font-bold peer-checked:bg-brand-green peer-checked:border-brand-green peer-checked:text-white transition leading-tight">
+    <span class="sm:hidden">${s} R$${PRICE[s]}</span>
+    <span class="hidden sm:inline">${s==="P"?"Pequena":"Grande"}<span class="block text-[11px] font-semibold opacity-80">${SLICES[s]} pedaços • R$ ${PRICE[s]}</span></span>
+  </span></label>`).join("")+`</div>`;
+}
+function pizzaCard(idx){
+  const p=ALL[idx],doce=p.kind==="doce";
+  const img=photoFor(p.name,doce);
+  return `<article class="card fade bg-white rounded-2xl sm:rounded-3xl shadow-md hover:shadow-xl transition overflow-hidden flex flex-col" data-i="${idx}">
+    <div class="img-wrap relative aspect-square sm:aspect-[4/3] overflow-hidden bg-brand-cream">
+      <img src="${img}" alt="Pizza ${p.name}" loading="lazy" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK}'">
+      <div class="hidden sm:block absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
+      <h3 class="hidden sm:block absolute bottom-3 left-4 right-4 font-script text-3xl text-white leading-tight drop-shadow">${p.name}</h3>
+    </div>
+    <div class="p-2 sm:p-5 flex flex-col flex-1">
+      <h3 class="sm:hidden text-[11px] font-extrabold leading-tight text-brand-red min-h-[2.2em]">${p.name}</h3>
+      <button type="button" class="ing-btn mt-1 sm:mt-0 inline-flex items-center gap-0.5 sm:gap-1 self-start text-[10px] sm:text-xs font-bold text-brand-green hover:text-brand-deep transition text-left leading-tight" aria-expanded="false">
+        <span><span class="sm:hidden">Ingredientes</span><span class="hidden sm:inline">Quais os ingredientes?</span></span>
+        <svg class="chev w-3 h-3 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+      </button>
+      <div class="ing"><p class="pt-1 sm:pt-2 text-[10px] sm:text-sm text-brand-ink/70 leading-snug sm:leading-relaxed">${p.ing}</p></div>
+      <div class="mt-2 sm:mt-4">${sizePills("sz"+idx,"G")}</div>
+      <button type="button" data-add="${idx}" class="mt-2 sm:mt-4 inline-flex items-center justify-center bg-brand-red hover:bg-brand-dark text-white caps text-[10px] sm:text-[11px] px-2 sm:px-5 py-2 sm:py-3 rounded-full transition leading-tight" style="letter-spacing:.06em">
+        <span class="sm:hidden">+ Sacola</span><span class="hidden sm:inline">+ Adicionar à sacola</span>
+      </button>
+      <button type="button" data-half="${idx}" class="hidden sm:inline-flex mt-2 items-center justify-center gap-2 bg-brand-cream hover:bg-brand-gold text-brand-ink caps text-[11px] px-5 py-3 rounded-full transition" style="letter-spacing:.12em">🍕 Pedir meio a meio</button>
+    </div>
+  </article>`;
+}
+function itemCard(i,cat,type){
+  return `<article class="fade bg-white rounded-3xl p-5 sm:p-6 shadow-md flex items-center justify-between gap-4 border-l-4 border-brand-green">
+    <div><h3 class="font-bold text-lg">${i[0]}</h3>${i[1]?`<p class="text-sm text-brand-ink/60">${i[1]}</p>`:""}
+    <button type="button" data-extra="${type}|${i[0]}|${i[2]}" class="mt-3 inline-flex items-center gap-1 bg-brand-red hover:bg-brand-dark text-white caps text-[11px] px-4 py-2 rounded-full transition" style="letter-spacing:.12em">+ Adicionar</button></div>
+    <span class="text-2xl font-extrabold text-brand-red whitespace-nowrap">R$ ${i[2]}</span></article>`;
 }
 function show(id){
-counter=0;
-tabsEl.querySelectorAll("button").forEach(b=>{
-b.className="caps text-[11px] px-5 py-3 rounded-full bg-white text-brand-ink/70 shadow hover:text-brand-red transition"+(b.dataset.id===id?" tab-on":"");
-b.style.letterSpacing=".12em";
-});
-bar.style.display=(id==="sal"||id==="doc")?"flex":"none";
-grid.innerHTML=id==="sal"?SAL.map(p=>pizzaCard(p,"salgada")).join(""):
-id==="doc"?DOC.map(p=>pizzaCard(p,"doce")).join(""):
-id==="beb"?BEB.map(i=>itemCard(i,"a bebida")).join(""):
-BOR.map(i=>itemCard(["Borda de "+i[0],"",i[2]],"a borda recheada")).join("");
+  counter=0;
+  tabsEl.querySelectorAll("button").forEach(b=>{
+    b.className="caps text-[11px] px-4 sm:px-5 py-3 rounded-full bg-white text-brand-ink/70 shadow hover:text-brand-red transition whitespace-nowrap shrink-0"+(b.dataset.id===id?" tab-on":"");
+    b.style.letterSpacing=".1em";
+  });
+  bar.style.display=(id==="sal"||id==="doc")?"flex":"none";
+  if(id==="sal"){grid.className=GRID_PIZZA;grid.innerHTML=SAL.map((_,i)=>pizzaCard(i)).join("")}
+  else if(id==="doc"){grid.className=GRID_PIZZA;grid.innerHTML=DOC.map((_,i)=>pizzaCard(SAL.length+i)).join("")}
+  else if(id==="beb"){grid.className=GRID_ITEM;grid.innerHTML=BEB.map(i=>itemCard(i,"a bebida","beb")).join("")}
+  else{grid.className=GRID_ITEM;grid.innerHTML=BOR.map(i=>itemCard(["Borda de "+i[0],"",i[2]],"a borda","bor")).join("")}
 }
 TABS.forEach(t=>{const b=document.createElement("button");b.textContent=t.label;b.dataset.id=t.id;b.onclick=()=>show(t.id);tabsEl.appendChild(b)});
 show("sal");
 
-/* Abre/fecha ingredientes */
 grid.addEventListener("click",e=>{
-const b=e.target.closest(".ing-btn");
-if(!b)return;
-const box=b.nextElementSibling;
-const open=box.classList.toggle("open");
-b.classList.toggle("open-btn",open);
-b.setAttribute("aria-expanded",open);
+  const ing=e.target.closest(".ing-btn");
+  if(ing){const box=ing.nextElementSibling;const o=box.classList.toggle("open");ing.classList.toggle("open-btn",o);ing.setAttribute("aria-expanded",o);return}
+  const add=e.target.closest("[data-add]");
+  if(add){
+    const i=+add.dataset.add,p=ALL[i];
+    const s=add.closest(".card").querySelector(`input[name="sz${i}"]:checked`).value;
+    addItem({key:`p|${i}|${s}`,title:`Pizza ${s==="P"?"Pequena":"Grande"} de ${p.name}`,detail:`Tamanho ${s} (${SLICES[s]} pedaços)`,price:PRICE[s]});
+    return;
+  }
+  const half=e.target.closest("[data-half]");
+  if(half){
+    const i=+half.dataset.half;
+    const s=half.closest(".card").querySelector(`input[name="sz${i}"]:checked`).value;
+    openHalf(i,s);return;
+  }
+  const ex=e.target.closest("[data-extra]");
+  if(ex){
+    const [type,name,price]=ex.dataset.extra.split("|");
+    addItem({key:`x|${name}`,title:name,detail:type==="bor"?"Borda recheada":"Bebida",price:+price});
+  }
 });
 
-const REV=[["João S.","As melhores pizzas que já provei! Sempre quentinhas e saborosas!","bg-brand-red"],["Ana T.","Adoro a variedade de sabores. Não trocaria por nenhuma outra pizzaria!","bg-brand-green"],["Marcos P.","Entregaram rapidinho! E a pizza estava deliciosa!","bg-brand-ink"]];
-document.getElementById("reviews").innerHTML=REV.map(r=>`<figure class="bg-brand-cream rounded-3xl p-8 shadow-md"><div class="text-brand-red text-xl" aria-label="5 estrelas">★★★★★</div><blockquote class="mt-4 text-lg leading-relaxed text-brand-ink/80">“${r[1]}”</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="w-10 h-10 rounded-full ${r[2]} text-white font-bold flex items-center justify-center">${r[0][0]}</span><span class="font-semibold">${r[0]}</span></figcaption></figure>`).join("");
+/* ---------- Meio a meio ---------- */
+let halfSize="G";
+function fillSelects(){
+  const opts=`<optgroup label="Salgadas">${SAL.map((p,i)=>`<option value="${i}">${p.name}</option>`).join("")}</optgroup><optgroup label="Doces">${DOC.map((p,i)=>`<option value="${SAL.length+i}">${p.name}</option>`).join("")}</optgroup>`;
+  $("#half1").innerHTML=opts;$("#half2").innerHTML=opts;
+}
+fillSelects();
+function renderHalfSize(){
+  $("#halfSize").innerHTML=["P","G"].map(s=>`<button type="button" data-hs="${s}" class="rounded-xl border-2 py-3 text-xs font-bold transition ${s===halfSize?"bg-brand-green border-brand-green text-white":"border-brand-ink/10 text-brand-ink"}">${s==="P"?"Pequena":"Grande"}<span class="block text-[11px] font-semibold opacity-80">${SLICES[s]} pedaços • R$ ${PRICE[s]}</span></button>`).join("");
+  updatePreview();
+}
+function updatePreview(){
+  const a=ALL[+$("#half1").value],b=ALL[+$("#half2").value],n=SLICES[halfSize]/2;
+  $("#halfPreview").innerHTML=`<p class="font-bold">Pizza ${halfSize==="P"?"Pequena":"Grande"} meio a meio</p>
+  <p class="mt-1">🍕 <b>${n} pedaços</b> de <b>${a.name}</b></p>
+  <p>🍕 <b>${n} pedaços</b> de <b>${b.name}</b></p>
+  <p class="mt-2 text-lg font-extrabold text-brand-red">${fmt(PRICE[halfSize])}</p>`;
+  $("#halfErr").classList.add("hidden");
+}
+$("#halfSize").addEventListener("click",e=>{const b=e.target.closest("[data-hs]");if(!b)return;halfSize=b.dataset.hs;renderHalfSize()});
+$("#half1").addEventListener("change",updatePreview);
+$("#half2").addEventListener("change",updatePreview);
+function openHalf(first,size){
+  halfSize=size||"G";
+  $("#half1").value=first!=null?first:0;
+  $("#half2").value=first!=null?(first===1?0:1):1;
+  renderHalfSize();
+  const m=$("#halfModal");m.classList.remove("hidden");m.classList.add("flex");document.body.classList.add("lock");
+}
+function closeHalf(){const m=$("#halfModal");m.classList.add("hidden");m.classList.remove("flex");document.body.classList.remove("lock")}
+document.querySelectorAll(".openHalf").forEach(b=>b.addEventListener("click",()=>openHalf(null,"G")));
+$("#halfClose").addEventListener("click",closeHalf);
+$("#halfBg").addEventListener("click",closeHalf);
+$("#halfAdd").addEventListener("click",()=>{
+  const i1=+$("#half1").value,i2=+$("#half2").value;
+  if(i1===i2){const e=$("#halfErr");e.textContent="Escolha dois sabores diferentes para o meio a meio.";e.classList.remove("hidden");return}
+  const a=ALL[i1],b=ALL[i2],n=SLICES[halfSize]/2;
+  const [x,y]=i1<i2?[i1,i2]:[i2,i1];
+  addItem({key:`h|${x}|${y}|${halfSize}`,title:`Pizza ${halfSize==="P"?"Pequena":"Grande"} meio a meio`,detail:`${n} pedaços de ${a.name} + ${n} pedaços de ${b.name}`,price:PRICE[halfSize]});
+  closeHalf();
+});
 
-document.getElementById("year").textContent=new Date().getFullYear();
-const mb=document.getElementById("menuBtn"),mm=document.getElementById("mobileMenu");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeHalf();closeCart()}});
+
+/* ---------- Extras ---------- */
+const REV=[["João S.","As melhores pizzas que já provei! Sempre quentinhas e saborosas!","bg-brand-red"],["Ana T.","Adoro a variedade de sabores. Não trocaria por nenhuma outra pizzaria!","bg-brand-green"],["Marcos P.","Entregaram rapidinho! E a pizza estava deliciosa!","bg-brand-ink"]];
+$("#reviews").innerHTML=REV.map(r=>`<figure class="bg-brand-cream rounded-3xl p-8 shadow-md"><div class="text-brand-red text-xl" aria-label="5 estrelas">★★★★★</div><blockquote class="mt-4 text-lg leading-relaxed text-brand-ink/80">“${r[1]}”</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="w-10 h-10 rounded-full ${r[2]} text-white font-bold flex items-center justify-center">${r[0][0]}</span><span class="font-semibold">${r[0]}</span></figcaption></figure>`).join("");
+$("#year").textContent=new Date().getFullYear();
+const mb=$("#menuBtn"),mm=$("#mobileMenu");
 mb.addEventListener("click",()=>mm.classList.toggle("hidden"));
 mm.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>mm.classList.add("hidden")));
+renderCart();
 </script>
-
 </body>
 </html>
